@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}หน้าแรก | ICT12367{% endblock %}
+{% block active_home %}active{% endblock %}
+
+{% block content %}
+
+<style>
+    .hero {
+        background: url("https://images.unsplash.com/photo-1490645935967-10de6ba17061") center/cover no-repeat;
+        height: 350px;
+        position: relative;
+        color: white;
+    }
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.45);
+    }
+    .hero-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 36px;
+        font-weight: bold;
+        text-align: center;
+    }
+    .card-hover:hover {
+        transform: translateY(-5px);
+        transition: 0.3s;
+    }
+</style>
+
+<!-- Hero -->
+<div class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+        ยินดีต้อนรับสู่เว็บไซต์รายวิชา ICT12367
+    </div>
+</div>
+
+<!-- Cards -->
+<div class="container mt-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card card-hover shadow">
+                <div class="card-body text-center">
+                    <h5 class="card-title">หน้าแรก</h5>
+                    <p class="card-text">กลับสู่หน้าหลักของเว็บไซต์</p>
+                    <a href="/" class="btn btn-primary">เข้าสู่หน้าแรก</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-hover shadow">
+                <div class="card-body text-center">
+                    <h5 class="card-title">เกี่ยวกับเรา</h5>
+                    <p class="card-text">ข้อมูลเกี่ยวกับรายวิชา</p>
+                    <a href="/about/" class="btn btn-success">ดูข้อมูล</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-hover shadow">
+                <div class="card-body text-center">
+                    <h5 class="card-title">แบบฟอร์ม</h5>
+                    <p class="card-text">บันทึกข้อมูลประชากร</p>
+                    <a href="/form/" class="btn btn-danger">ไปที่ฟอร์ม</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ตารางข้อมูลประชากร -->
+<div class="container mt-5 mb-5">
+    <h2 style="color: blueviolet;" class="text-center">ยินดีต้อนรับเข้าสู่ประชากร</h2>
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th scope="col">รหัสประชากร</th>
+                <th scope="col">ชื่อประชากร</th>
+                <th scope="col">อายุ</th>
+                <th scope="col">วันที่เพิ่มข้อมูล</th>
+                <th scope="col">แก้ไข</th>
+                <th scope="col">ลบ</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for person in all_person %}
+            <tr>
+                <th scope="row">{{ person.id }}</th>
+                <td>{{ person.name }}</td>
+                <td>{{ person.age }}</td>
+                <td>{{ person.date }}</td>
+                <td><a href="#" class="btn btn-warning">แก้ไข</a></td>
+                <td><a href="#" class="btn btn-danger">ลบ</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
